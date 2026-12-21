@@ -53,9 +53,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view axolochicraft-mobile-1 >/dev/null 2>&1; then
-            gh release create axolochicraft-mobile-1 --target "$GITHUB_SHA" \
-              --title "Axolochi's Craft mobile (touch controls)" \
-              --notes 'Mobile build of AxolochiCraft 1.21.1 with a touch overlay (virtual joystick, look drag, Jump, Sneak, Mine, Place, Inventory, Chat, Drop, Pause). Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged.'
+          if ! gh release view axolochicraft-mobile-2 >/dev/null 2>&1; then
+            gh release create axolochicraft-mobile-2 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft mobile 2 (viewport + fullscreen)" \
+              --notes 'Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-2: canvas fits the visible viewport (100dvh + visualViewport listener), safe-area insets, and a Fullscreen button on the start screen and in the overlay. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged.'
           fi
-          gh release upload axolochicraft-mobile-1 dist/AxolochiCraft-mobile.html --clobber
+          gh release upload axolochicraft-mobile-2 dist/AxolochiCraft-mobile.html --clobber

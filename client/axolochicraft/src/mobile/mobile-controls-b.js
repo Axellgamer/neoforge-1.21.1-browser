@@ -31,6 +31,7 @@
         tid = e.changedTouches[0].identifier;
         if (code === 'Mine') { EP.buttons[0]=true; EP.q.push([3,0,1,0,0]); }
         else if (code === 'Place') { EP.q.push([3,1,1,0,0]); setTimeout(function(){ EP.q.push([3,1,0,0,0]); }, 60); }
+        else if (code === 'Fullscreen') { if (window.__axcTryFullscreen) window.__axcTryFullscreen(); }
         else { keyDown(code); if (code === 'KeyT') { setTimeout(function(){ var v = window.prompt('Chat'); if (v){ for (var i=0;i<v.length;i++) EP.q.push([2, v.codePointAt(i),0,0,0]); EP.q.push([1,257,0,1,0]); EP.q.push([1,257,0,0,0]); } }, 120); } else { setTimeout(function(){ keyUp(code); }, 90); } }
       }, {passive:false});
       btn.addEventListener('touchend', function (e){
