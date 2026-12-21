@@ -59,6 +59,12 @@ mobile-3 typing bridge; asset SHA-256
 `a5af8df44827a653875b58e4f9bf50225bf396f5228b93f6d82ba5703315c2f3`,
 size 146,904,989 bytes.
 
+Mobile-5 (`axolochicraft-mobile-5`) adds an always-visible floating Kb button
+on menus and in game, plus canvas/text-field tap focusing for menu text fields;
+keeps the title rebrand and typing bridge; asset SHA-256
+`ebc15e826da65c10566f01e51f810451bb1ccd6c80daa1bfdf392f889aa5c1df`,
+size 146,907,061 bytes.
+
 Desktop asset (`axolochicraft-1.21.1`) uses the same title patch; SHA-256
 `0b6741b2befd97b1c7dd1b6997dc85c46836905bf0f62c69dbf7b60f78f50a55`,
 size 146,892,711 bytes.
