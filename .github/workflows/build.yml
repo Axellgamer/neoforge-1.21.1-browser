@@ -1,0 +1,65 @@
+name: NeoForge 1.21.1 build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Minecraft 1.21.1 + NeoForge 21.1.x
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 (Eclipse Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle 9.2.1 and cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Restore Gradle wrapper jar if missing
+        run: |
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            gradle wrapper --gradle-version 9.2.1 --distribution-type bin
+          fi
+          chmod +x gradlew
+
+      - name: Show versions in use
+        run: |
+          java -version
+          grep -E '^(minecraft_version|neo_version|loader_version_range)=' gradle.properties
+
+      - name: Gradle build (downloads Minecraft 1.21.1, applies NeoForge patches, compiles)
+        run: |
+          set -o pipefail
+          ./gradlew build --no-daemon --console=plain 2>&1 | tee gradle-build.log
+
+      - name: Upload built mod jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoforge-1.21.1-build
+          path: |
+            build/libs/*.jar
+            gradle-build.log
+          if-no-files-found: warn
+
+      - name: Upload build reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoforge-1.21.1-reports
+          path: |
+            build/reports/
+            build/tmp/neoformruntime/**/console_output.txt
+          if-no-files-found: ignore
