@@ -2,7 +2,8 @@
 (function () {
   if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
   var css = 'html,body{height:100%;}canvas#game{position:fixed;inset:0;width:100%;height:100%;height:100dvh;}#axc-mobile{position:fixed;inset:0;z-index:9999;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;}' +
-    '#axc-fsbtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
+    '#axc-fsbtn{position:fixed;right:calc(64px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
+    '#axc-kbbtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
     '#axc-mobile .axc-btn{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;font:700 11px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;}' +
     '#axc-mobile .axc-btn:active{background:rgba(255,255,255,.4);}' +
     '#axc-mobile .axc-joy{position:absolute;left:20px;bottom:80px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);pointer-events:auto;touch-action:none;}' +
@@ -37,6 +38,14 @@
   var fsBtn = document.createElement('button');
   fsBtn.id = 'axc-fsbtn'; fsBtn.type = 'button'; fsBtn.textContent = 'Fullscreen';
   document.body.appendChild(fsBtn);
+
+  // Floating keyboard button (visible on start screen / menus and in game).
+  var kbBtn = document.createElement('button');
+  kbBtn.id = 'axc-kbbtn'; kbBtn.type = 'button'; kbBtn.textContent = 'Kb';
+  document.body.appendChild(kbBtn);
+  function onKbBtnTap(e){ if(e){ e.preventDefault(); e.stopPropagation(); } if(window.__axcFocusKb) window.__axcFocusKb(); }
+  kbBtn.addEventListener('touchstart', onKbBtnTap, { passive: false });
+  kbBtn.addEventListener('click', onKbBtnTap);
 
   // Hidden typing bridge for the Android soft keyboard.
   var kb = document.createElement('textarea');
@@ -92,6 +101,34 @@
   if (window.visualViewport){ window.visualViewport.addEventListener('resize', syncViewport); window.visualViewport.addEventListener('scroll', syncViewport); }
   window.addEventListener('resize', syncViewport);
   syncViewport();
+
+  // Try to open the soft keyboard for menu text fields and canvas taps.
+  // Fullscreen/Done/Cancel taps must not focus the hidden textarea.
+  function axcExcludedTarget(t){
+    if(!t) return false;
+    var el = (t.nodeType === 1) ? t : t.parentElement;
+    if(!el || !el.closest) return false;
+    if(el.closest('#axc-fsbtn') || el.closest('#axc-kbbtn')) return true;
+    var btn = el.closest('button');
+    if(btn){
+      var txt = (btn.textContent || '').trim().toLowerCase();
+      if(txt === 'fullscreen' || txt === 'done' || txt === 'cancel' || txt === 'fs' || txt === 'kb') return true;
+    }
+    return false;
+  }
+  document.addEventListener('touchstart', function(e){
+    if(document.pointerLockElement) return;
+    var t = e.target;
+    if(axcExcludedTarget(t)) return;
+    var touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+    if(touch && touch.clientY > window.innerHeight * 0.82) return;
+    var el = (t && t.nodeType === 1) ? t : null;
+    var isCanvas = !!el && (el.tagName === 'CANVAS' || el === gameCanvas);
+    var isField = !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || !!el.isContentEditable);
+    if(isCanvas || isField){
+      if(window.__axcFocusKb) window.__axcFocusKb();
+    }
+  }, true);
 
   // Show/hide floating FS button based on pointer lock (start screen vs in-game).
   function updateFsBtn(){ fsBtn.style.display = document.pointerLockElement ? 'none' : 'block'; }
