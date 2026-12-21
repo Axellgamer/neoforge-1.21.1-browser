@@ -1,37 +1,39 @@
 # Minecraft 1.21.1 + NeoForge 21.1.x build workspace
 
-This folder is ready to push to GitHub. It is the official NeoForge 1.21.1
-ModDevGradle template (`NeoForgeMDKs/MDK-1.21.1-ModDevGradle`) with a GitHub
-Actions workflow added.
+This repository is the official NeoForge 1.21.1 ModDevGradle template
+(`NeoForgeMDKs/MDK-1.21.1-ModDevGradle`) with a GitHub Actions workflow added.
 
 ## Versions (from `gradle.properties`)
 
 - Minecraft: `1.21.1`
 - NeoForge: `21.1.268` (21.1.x line)
-- Java: 21 (Temurin)
+- Java: 21 (Temurin, 21.0.13.1 on the runner)
 - Gradle wrapper: 9.2.1
 - ModDevGradle plugin: 2.0.151
 
 ## Build on GitHub Actions
 
-Push this folder to a **public** GitHub repository. The workflow
-`.github/workflows/build.yml` starts on push and can also be started by hand
-(Actions -> NeoForge 1.21.1 build -> Run workflow).
+The workflow `.github/workflows/build.yml` runs on `ubuntu-latest` for every
+push and pull request, and can be started by hand (Actions -> NeoForge 1.21.1
+build -> Run workflow).
 
-It runs on `ubuntu-latest`, sets up Temurin Java 21, runs
-`./gradlew build --no-daemon`, and uploads:
+The binary `gradle/wrapper/gradle-wrapper.jar` is not stored in this repo. The
+workflow restores it with `gradle wrapper --gradle-version 9.2.1` when it is
+missing. For a local build, either use Gradle 9.2.1 directly (`gradle build`)
+or run that same wrapper command once.
 
-- `neoforge-1.21.1-build` artifact: the built mod jar(s) from `build/libs/`
-  and `gradle-build.log`
-- `neoforge-1.21.1-reports` artifact: Gradle/NeoForm reports
+Steps: checkout, Temurin Java 21, Gradle 9.2.1 with cache, run
+`./gradlew build --no-daemon`, upload artifacts:
 
-The `ubuntu-latest` runner has 16 GB RAM for public repositories. The NeoForm
-decompile step needs about 4 GB of heap, so it fits there. It did not fit in
-the 4 GB sandbox where this workspace was prepared.
+- `neoforge-1.21.1-build`: built mod jar `examplemod-1.0.0.jar` from
+  `build/libs/` and `gradle-build.log`
+- `neoforge-1.21.1-reports`: Gradle/NeoForm reports
+
+The NeoForm step runs on `ubuntu-latest` (16 GB RAM for public repos).
 
 ## Browser (TeaVM) step
 
-Not included yet. There is no port of NeoForge-patched Minecraft 1.21.1 to
+Not included. There is no port of NeoForge-patched Minecraft 1.21.1 to
 TeaVM. The referenced projects are wiring examples only:
 
 - `kingjoeishere/Eaglercraft-26.2-Workspace` - targets Minecraft 26.2, Java 25,

@@ -6,6 +6,9 @@ Status: **not built**. Nothing in this repo produces a browser HTML yet.
 
 - NeoForge 21.1.268 (Minecraft 1.21.1) workspace, built with Java 21 and Gradle.
   Workflow: `.github/workflows/build.yml`.
+- The workflow passes on GitHub Actions (`ubuntu-latest`, 16 GB RAM) and
+  uploads `examplemod-1.0.0.jar` in the `neoforge-1.21.1-build` artifact.
+  ModDevGradle uses NeoForm prebuilt artifacts, so no local decompile is needed.
 
 ## What blocks the browser HTML
 
