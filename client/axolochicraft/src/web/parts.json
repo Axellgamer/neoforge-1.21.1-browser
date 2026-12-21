@@ -1,0 +1,144 @@
+{
+ "base_file": "aero1.21.1.html",
+ "base_size": 147090808,
+ "base_sha256": "5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf",
+ "shell_sha256": "c9ec4c109a75de0e76d2458dd26550c4a4ad25e55bdec73f1dea1f2031782cbe",
+ "parts": [
+  {
+   "name": "eagler-modmenu",
+   "html_body_start": 1142,
+   "html_body_end": 10027,
+   "length": 8885,
+   "sha256": "2064914fd16cf804ae9eb3560710f03acdbc3152157e263820b8c7decaf75e13",
+   "files": [
+    {
+     "file": "eagler-modmenu.js",
+     "offset_in_part": 0,
+     "length": 8885,
+     "sha256": "2064914fd16cf804ae9eb3560710f03acdbc3152157e263820b8c7decaf75e13"
+    }
+   ]
+  },
+  {
+   "name": "preload",
+   "html_body_start": 10045,
+   "html_body_end": 10072,
+   "length": 27,
+   "sha256": "a678002871e9809ad1a8e40e068821c3e53d1b13514e65c6e342da7ed01342ac",
+   "files": [
+    {
+     "file": "preload.js",
+     "offset_in_part": 0,
+     "length": 27,
+     "sha256": "a678002871e9809ad1a8e40e068821c3e53d1b13514e65c6e342da7ed01342ac"
+    }
+   ]
+  },
+  {
+   "name": "src-rt",
+   "html_body_start": 10102,
+   "html_body_end": 51078,
+   "length": 40976,
+   "sha256": "39ebfcf388e6004bf720dff7257d41786fb235eb3bcf66a6d075636a382e2616",
+   "files": [
+    {
+     "file": "src-rt.js",
+     "offset_in_part": 0,
+     "length": 40976,
+     "sha256": "39ebfcf388e6004bf720dff7257d41786fb235eb3bcf66a6d075636a382e2616"
+    }
+   ]
+  },
+  {
+   "name": "src-ep",
+   "html_body_start": 51108,
+   "html_body_end": 2166269,
+   "length": 2115161,
+   "sha256": "092650265036e4282bca23dfa19f12cb652ebb5fed2efdd68a23cb795ce64229",
+   "files": [
+    {
+     "file": "rapier-embed.js",
+     "offset_in_part": 0,
+     "length": 1984889,
+     "sha256": "e6a6f509ffcadcb1cc50c336c61d4faa08b7198bff5425185094e617f976b6da"
+    },
+    {
+     "file": "eagler-platform.js",
+     "offset_in_part": 1984889,
+     "length": 130272,
+     "sha256": "b02666d40dc551bd6a0e264db38adad6b5db2758a041e7e9d07e8abb8bf22382"
+    }
+   ]
+  },
+  {
+   "name": "d-code",
+   "html_body_start": 2166331,
+   "html_body_end": 56045879,
+   "length": 53879548,
+   "sha256": "8117f31ab23b895b065aec47e1986f284de5a96bbae444794776054579ae5263",
+   "files": []
+  },
+  {
+   "name": "d-res",
+   "html_body_start": 56045940,
+   "html_body_end": 122421216,
+   "length": 66375276,
+   "sha256": "8c0c50e5e9eeb935f80367e33fec7e927776e5099ff249af95775786d4d9c255",
+   "files": []
+  },
+  {
+   "name": "d-emb",
+   "html_body_start": 122421277,
+   "html_body_end": 146151577,
+   "length": 23730300,
+   "sha256": "60e80d51439238ab522764dd4a787f1cdce6e6f5b0a6e02aafee3ceeccf22450",
+   "files": []
+  },
+  {
+   "name": "d-epoxyjs",
+   "html_body_start": 146151642,
+   "html_body_end": 146165278,
+   "length": 13636,
+   "sha256": "d34ebd0209830a82e66ed39650ddb4d7b3e8e5e80c90cb0a9f5b682509f6e89e",
+   "files": []
+  },
+  {
+   "name": "d-epoxywasm",
+   "html_body_start": 146165345,
+   "html_body_end": 146682409,
+   "length": 517064,
+   "sha256": "fee64729034d8c629b34050a84f028bb19e2011a4c2376f542a59e1d7ebace95",
+   "files": []
+  },
+  {
+   "name": "guard",
+   "html_body_start": 146682439,
+   "html_body_end": 146687675,
+   "length": 5236,
+   "sha256": "ad6c3c80a4399c04f59b88a71915390a497079500f42044700bf9d2493678d45",
+   "files": [
+    {
+     "file": "guard.js",
+     "offset_in_part": 0,
+     "length": 5236,
+     "sha256": "ad6c3c80a4399c04f59b88a71915390a497079500f42044700bf9d2493678d45"
+    }
+   ]
+  },
+  {
+   "name": "boot-and-assets",
+   "html_body_start": 146687693,
+   "html_body_end": 147090782,
+   "length": 403089,
+   "sha256": "f4c2a311d32e8b9b42a5c15e7b51e9d2e1c2dc006820b49fcdc229cf6a2f6659",
+   "files": [
+    {
+     "file": "boot-and-assets.js",
+     "offset_in_part": 0,
+     "length": 403089,
+     "sha256": "f4c2a311d32e8b9b42a5c15e7b51e9d2e1c2dc006820b49fcdc229cf6a2f6659"
+    }
+   ]
+  }
+ ]
+}
