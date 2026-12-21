@@ -1,0 +1,6 @@
+vendor/
+work/
+dist/
+checks/node_modules/
+checks/package-lock.json
+checks/boot.png
