@@ -58,6 +58,6 @@ jobs:
           if ! gh release view axolochicraft-mobile-4 >/dev/null 2>&1; then
             gh release create axolochicraft-mobile-4 --target "$GITHUB_SHA" \
               --title "Axolochi's Craft mobile 4 (title rebrand)" \
-              --notes 'Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-4: title screen rebranded to Axolochi's Craft (wasm string patched, same length); keeps mobile-3 typing bridge for the Android soft keyboard (focuses inside a tap handler, forwards chars as [2,codepoint], Backspace/Enter/Tab/Escape), a Kb button on the overlay to refocus, Chat uses the bridge instead of prompt. Carries mobile-2 fixes (viewport fit, safe-area, fullscreen). Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged.'
+              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-4: title screen rebranded to Axolochi's Craft (wasm string patched, same length); keeps mobile-3 typing bridge for the Android soft keyboard (focuses inside a tap handler, forwards chars as [2,codepoint], Backspace/Enter/Tab/Escape), a Kb button on the overlay to refocus, Chat uses the bridge instead of prompt. Carries mobile-2 fixes (viewport fit, safe-area, fullscreen). Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
           fi
           gh release upload axolochicraft-mobile-4 dist/AxolochiCraft-mobile.html --clobber
