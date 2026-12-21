@@ -1,0 +1,69 @@
+name: AxolochiCraft client build
+
+on:
+  push:
+    branches: [axolochicraft-client]
+    paths:
+      - 'client/axolochicraft/**'
+      - '.github/workflows/axolochicraft.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download base aero HTML
+        run: |
+          mkdir -p work dist
+          curl -fL -o work/aero1.21.1.html https://github.com/Axellgamer/neoforge-1.21.1-browser/releases/download/ideun-aero-1.21.1/ideun-aero-1.21.1.html
+          echo '5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf  work/aero1.21.1.html' | sha256sum -c -
+
+      - name: Extract readable sources
+        run: python3 client/axolochicraft/tools/extract_sources.py work/aero1.21.1.html client/axolochicraft/src/web
+
+      - name: Repack (exact check + AxolochiCraft brand)
+        run: |
+          python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out work/repacked-exact.html --expect-original
+          python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out dist/AxolochiCraft-1.21.1-aero.html --brand
+
+      - name: Boot check in headless Chromium
+        run: |
+          cd client/axolochicraft/checks
+          npm init -y >/dev/null
+          npm i playwright-core --no-audit --no-fund
+          npx playwright-core install --with-deps chromium
+          node boot_check.mjs ../../../dist/AxolochiCraft-1.21.1-aero.html --shot boot.png
+
+      - name: Commit extracted sources
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add client/axolochicraft/src/web
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update extracted AxolochiCraft web sources [skip ci]'
+            git push
+          fi
+
+      - name: Upload HTML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: axolochicraft-1.21.1-html
+          path: dist/AxolochiCraft-1.21.1-aero.html
+          compression-level: 0
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view axolochicraft-1.21.1 >/dev/null 2>&1; then
+            gh release create axolochicraft-1.21.1 --target "$GITHUB_SHA" \
+              --title 'AxolochiCraft 1.21.1 (IdeunClient Aero base)' \
+              --notes 'AxolochiCraft 1.21.1 client, repacked from the readable sources in client/axolochicraft/src/web on branch axolochicraft-client. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Only the page title differs from the base. Boot check passed in headless Chromium.'
+          fi
+          gh release upload axolochicraft-1.21.1 dist/AxolochiCraft-1.21.1-aero.html --clobber
