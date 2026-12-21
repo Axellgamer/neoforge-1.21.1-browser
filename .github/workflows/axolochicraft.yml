@@ -6,6 +6,7 @@ on:
     paths:
       - 'client/axolochicraft/**'
       - '.github/workflows/axolochicraft.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
