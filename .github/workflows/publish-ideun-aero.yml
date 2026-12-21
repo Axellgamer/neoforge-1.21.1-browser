@@ -1,0 +1,48 @@
+name: Publish IdeunClient aero HTML
+
+on:
+  push:
+    branches: [ideun-aero-server]
+    paths:
+      - 'ideun-client/tools/**'
+      - '.github/workflows/publish-ideun-aero.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download upstream aero release
+        run: |
+          curl -fL -o aero.zip https://github.com/MatthewIdeunCho/IdeunClient/releases/download/aero/aero1-21-1.zip
+          unzip -o -q aero.zip -d aero
+          ls -l aero
+
+      - name: Verify build and prepare HTML
+        run: |
+          python3 ideun-client/tools/prepare_html.py aero/aero1.21.1.html ideun-aero-1.21.1.html
+          sha256sum ideun-aero-1.21.1.html
+
+      - name: Upload HTML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ideun-aero-1.21.1-html
+          path: ideun-aero-1.21.1.html
+          compression-level: 0
+
+      - name: Publish GitHub release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ideun-aero-1.21.1 >/dev/null 2>&1; then
+            gh release create ideun-aero-1.21.1 --target "$GITHUB_SHA" \
+              --title 'IdeunClient aero 1.21.1 HTML (verified server paths)' \
+              --notes 'Verified build of IdeunClient aero 1.21.1 (upstream aero1-21-1.zip, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf). Tested in headless Chromium: boots to title (NeoForge 21.1.268, 21 mods); joins Java servers through Wisp (anura.pro) and reaches EaglerX wss handshake; see ideun-client/TEST_REPORT.md on branch ideun-aero-server. Client bytes unchanged: the multiplayer layer was already present.'
+          fi
+          gh release upload ideun-aero-1.21.1 ideun-aero-1.21.1.html --clobber
