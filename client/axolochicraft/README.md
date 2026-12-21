@@ -52,6 +52,17 @@ Android soft keyboard opens on text fields, forwarding chars to the game queue;
 asset SHA-256 `49f39e12b933a348790a6adebe2ac8f676a54ccc2db6535ce4bb8d55b77be4c5`,
 size 147,103,093 bytes.
 
+Mobile-4 (`axolochicraft-mobile-4`) rebrands the in-game title screen to
+Axolochi's Craft by patching the wasm string `IdeunClient 1.21.1 NeoForge v1.0`
+to `Axolochi's Craft 1.21.1 NeoForge` (equal length, 32 bytes); keeps the
+mobile-3 typing bridge; asset SHA-256
+`a5af8df44827a653875b58e4f9bf50225bf396f5228b93f6d82ba5703315c2f3`,
+size 146,904,989 bytes.
+
+Desktop asset (`axolochicraft-1.21.1`) uses the same title patch; SHA-256
+`0b6741b2befd97b1c7dd1b6997dc85c46836905bf0f62c69dbf7b60f78f50a55`,
+size 146,892,711 bytes.
+
 ## License
 
 Our scripts, docs and loader page are MIT. The base HTML, the Ideun core and
