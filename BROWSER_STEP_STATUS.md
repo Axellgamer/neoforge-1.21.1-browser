@@ -43,8 +43,8 @@ From `kingjoeishere/Eaglercraft-26.2-Workspace`:
 - `target_teavm_wasm_gc/build.gradle.kts`: TeaVM 0.13.1 with patched
   `teavm-core`/`teavm-jso-impl` jars in `wasm-toolchain/teavm-eagler-patch/`,
   excludes for lwjgl/log4j/jna/oshi/netty natives, LWJGL 3.4.1 API jars on the
-  compile classpath for the platform stubs, `platform-teavm` and
-  `teavm-compat` modules hold the browser implementations.
+  compile classpath for the platform stubs, `platform-teavm` and `teavm-compat`
+  modules hold the browser implementations.
 - `game/` holds the patched Minecraft Java sources; `platform/` the shared
   platform API; `wasm-toolchain/` the link and HTML packaging scripts.
 
