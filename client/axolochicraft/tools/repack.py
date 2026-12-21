@@ -2,9 +2,11 @@
 """Build an AxolochiCraft HTML from src/web/ sources and the original payloads.
 
 Usage: repack.py --base <aero.html> --web <src/web> --out <file.html>
-                 [--brand] [--expect-original]
+                 [--brand] [--mobile] [--expect-original]
 
---brand changes only the page <title> to AxolochiCraft.
+--brand changes only the page <title> to Axolochi's Craft.
+--mobile applies the synthetic-look platform patch and injects the touch
+       controls from src/mobile/ (mobile-controls-a.js + -b.js).
 --expect-original fails unless the output matches the base SHA-256 exactly.
 """
 import argparse, hashlib, json, os, re, sys
@@ -17,6 +19,7 @@ def main():
     ap.add_argument('--web', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--brand', action='store_true')
+    ap.add_argument('--mobile', action='store_true')
     ap.add_argument('--expect-original', action='store_true')
     a = ap.parse_args()
     base = open(a.base, 'rb').read()
@@ -31,7 +34,11 @@ def main():
             raise SystemExit('unknown part marker %r' % name)
         p = by_name[name]
         if name == 'src-ep':
-            return b''.join(open(os.path.join(a.web, f['file']), 'rb').read() for f in p['files'])
+            b = b''.join(open(os.path.join(a.web, f['file']), 'rb').read() for f in p['files'])
+            if a.mobile:
+                b = b.replace(b'if (document.pointerLockElement) { EP.mx += e.movementX * sx; EP.my += e.movementY * sy; }',
+                              b'if (document.pointerLockElement || e._syntheticLook) { EP.mx += e.movementX * sx; EP.my += e.movementY * sy; }')
+            return b
         if not p.get('files'):
             return base[p['html_body_start']:p['html_body_end']]
         return open(os.path.join(a.web, p['files'][0]['file']), 'rb').read()
@@ -40,7 +47,25 @@ def main():
     if b'__AXC_PART_' in out:
         print('ERROR: unreplaced part marker'); return 1
     if a.brand:
-        out = out.replace(b'<title>Minecraft 1.21.1 (browser)</title>', b'<title>AxolochiCraft 1.21.1 (browser)</title>')
+        out = out.replace(b'<title>Minecraft 1.21.1 (browser)</title>', b"<title>Axolochi's Craft 1.21.1 (browser)</title>")
+    if a.mobile:
+        mdir = os.path.join(os.path.dirname(os.path.abspath(a.web)), 'mobile')
+        mc = b''
+        for nm in ('mobile-controls-a.js', 'mobile-controls-b.js', 'mobile-controls.js'):
+            pth = os.path.join(mdir if nm.startswith('mobile-controls-') and nm != 'mobile-controls.js' else a.web, nm)
+            # mobile dir holds a/b; single file lives in web/
+            if nm in ('mobile-controls-a.js', 'mobile-controls-b.js'):
+                pth = os.path.join(mdir, nm)
+            else:
+                pth = os.path.join(a.web, nm)
+            if os.path.exists(pth):
+                mc += open(pth, 'rb').read()
+        if mc:
+            tag = b'\n<script>\n' + mc + b'\n</script>\n'
+            if b'</body>' in out:
+                out = out.replace(b'</body>', tag + b'</body>', 1)
+            else:
+                out += tag
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, 'wb').write(out)
     print('wrote', a.out, len(out), 'bytes sha256', sha(out))
