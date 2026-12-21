@@ -32,6 +32,21 @@ Workflow `.github/workflows/axolochicraft.yml` runs on pushes to this branch:
 5. Commits `src/web/` back with `[skip ci]`.
 6. Uploads the HTML artifact and release asset.
 
+## Mobile build
+
+Workflow `.github/workflows/axolochicraft-mobile.yml` runs on pushes that touch
+`src/mobile/`, `tools/repack.py`, `checks/boot_check.mjs` or the workflow:
+
+1. Downloads the base aero HTML and checks its SHA-256.
+2. Extracts `src/web/`.
+3. Repacks `dist/AxolochiCraft-mobile.html` with `--brand --mobile` (touch overlay).
+4. Runs the headless Chromium boot check with `--mobile`.
+5. Publishes release tag `axolochicraft-mobile-N` (kept alongside earlier tags).
+
+The mobile overlay and its viewport/fullscreen/safe-area code live in
+`src/mobile/mobile-controls-a.js` and `mobile-controls-b.js`. Desktop output is
+unchanged: the mobile path is only active with `--mobile`.
+
 ## License
 
 Our scripts, docs and loader page are MIT. The base HTML, the Ideun core and
