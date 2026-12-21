@@ -43,9 +43,14 @@ Workflow `.github/workflows/axolochicraft-mobile.yml` runs on pushes that touch
 4. Runs the headless Chromium boot check with `--mobile`.
 5. Publishes release tag `axolochicraft-mobile-N` (kept alongside earlier tags).
 
-The mobile overlay and its viewport/fullscreen/safe-area code live in
+The mobile overlay and its viewport/fullscreen/safe-area/typing-bridge code live in
 `src/mobile/mobile-controls-a.js` and `mobile-controls-b.js`. Desktop output is
 unchanged: the mobile path is only active with `--mobile`.
+
+Mobile-3 (`axolochicraft-mobile-3`) adds a hidden textarea typing bridge so the
+Android soft keyboard opens on text fields, forwarding chars to the game queue;
+asset SHA-256 `49f39e12b933a348790a6adebe2ac8f676a54ccc2db6535ce4bb8d55b77be4c5`,
+size 147,103,093 bytes.
 
 ## License
 
