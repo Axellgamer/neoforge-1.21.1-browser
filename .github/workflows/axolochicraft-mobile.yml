@@ -6,6 +6,7 @@ on:
     paths:
       - 'client/axolochicraft/src/mobile/**'
       - 'client/axolochicraft/tools/repack.py'
+      - 'client/axolochicraft/tools/brand_patch.py'
       - 'client/axolochicraft/checks/boot_check.mjs'
       - '.github/workflows/axolochicraft-mobile.yml'
   workflow_dispatch:
@@ -33,6 +34,7 @@ jobs:
         run: |
           python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out dist/AxolochiCraft-mobile.html --brand --mobile
           python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out work/repacked-exact.html --expect-original
+          python3 client/axolochicraft/tools/brand_patch.py --base work/aero1.21.1.html --in dist/AxolochiCraft-mobile.html --out dist/AxolochiCraft-mobile.html
 
       - name: Boot check in headless Chromium (mobile)
         run: |
@@ -53,9 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view axolochicraft-mobile-3 >/dev/null 2>&1; then
-            gh release create axolochicraft-mobile-3 --target "$GITHUB_SHA" \
-              --title "Axolochi's Craft mobile 3 (typing bridge)" \
-              --notes 'Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-3: hidden textarea typing bridge for the Android soft keyboard (focuses inside a tap handler, forwards chars as [2,codepoint], Backspace/Enter/Tab/Escape), a Kb button on the overlay to refocus, Chat uses the bridge instead of prompt. Carries mobile-2 fixes (viewport fit, safe-area, fullscreen). Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged.'
+          if ! gh release view axolochicraft-mobile-4 >/dev/null 2>&1; then
+            gh release create axolochicraft-mobile-4 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft mobile 4 (title rebrand)" \
+              --notes 'Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-4: title screen rebranded to Axolochi's Craft (wasm string patched, same length); keeps mobile-3 typing bridge for the Android soft keyboard (focuses inside a tap handler, forwards chars as [2,codepoint], Backspace/Enter/Tab/Escape), a Kb button on the overlay to refocus, Chat uses the bridge instead of prompt. Carries mobile-2 fixes (viewport fit, safe-area, fullscreen). Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged.'
           fi
-          gh release upload axolochicraft-mobile-3 dist/AxolochiCraft-mobile.html --clobber
+          gh release upload axolochicraft-mobile-4 dist/AxolochiCraft-mobile.html --clobber

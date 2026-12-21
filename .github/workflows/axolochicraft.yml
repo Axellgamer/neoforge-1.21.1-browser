@@ -6,7 +6,6 @@ on:
     paths:
       - 'client/axolochicraft/**'
       - '.github/workflows/axolochicraft.yml'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -31,6 +30,7 @@ jobs:
         run: |
           python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out work/repacked-exact.html --expect-original
           python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out dist/AxolochiCraft-1.21.1-aero.html --brand
+          python3 client/axolochicraft/tools/brand_patch.py --base work/aero1.21.1.html --in dist/AxolochiCraft-1.21.1-aero.html --out dist/AxolochiCraft-1.21.1-aero.html
 
       - name: Boot check in headless Chromium
         run: |
