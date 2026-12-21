@@ -1,0 +1,38 @@
+# AxolochiCraft client (Minecraft 1.21.1 + NeoForge 21.1.268)
+
+AxolochiCraft uses the IdeunClient Aero HTML build as its base. The base build
+is one 147 MB HTML page. Its game core is compiled WebAssembly, so this folder
+keeps the parts that ARE readable source and rebuilds the page from them.
+
+Read `SOURCE_NOTES.md` first.
+
+## Layout
+
+- `index.html` - small loader page for GitHub Pages. Links to the playable HTML.
+- `tools/extract_sources.py` - cuts the base HTML into byte-faithful JS source
+  files in `src/web/` and records byte offsets in `src/web/parts.json`.
+- `tools/repack.py` - joins `src/web/` and the original payloads back into a
+  working HTML. `--brand` changes the page title to AxolochiCraft.
+- `checks/boot_check.mjs` - headless Chromium boot test.
+- `src/web/` - extracted sources (committed by the workflow on the first run):
+  `shell.html`, `eagler-modmenu.js`, `preload.js`, `src-rt.js`,
+  `rapier-embed.js`, `eagler-platform.js`, `guard.js`, `boot-and-assets.js`.
+- `MODS.md` - the 18 mods, versions, source pages and licenses.
+- `get-mod-sources.sh` - clones the mod sources we could find into `vendor/`.
+
+## Build (GitHub Actions)
+
+Workflow `.github/workflows/axolochicraft.yml` runs on pushes to this branch:
+
+1. Downloads the base aero HTML and checks its SHA-256.
+2. Runs `extract_sources.py` to refresh `src/web/`.
+3. Repacks `dist/AxolochiCraft-1.21.1-aero.html` (`--brand`) and a second
+   copy without changes, which must match the original SHA-256.
+4. Runs the headless Chromium boot check.
+5. Commits `src/web/` back with `[skip ci]`.
+6. Uploads the HTML artifact and release asset.
+
+## License
+
+Our scripts, docs and loader page are MIT. The base HTML, the Ideun core and
+the 18 mods keep the licenses of their authors. No mod jar is redistributed.
