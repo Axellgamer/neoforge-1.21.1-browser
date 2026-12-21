@@ -1,1 +1,80 @@
-PLACEHOLDER
+// AxolochiCraft mobile touch controls. Injected only into the mobile build.
+(function () {
+  if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
+  var css = 'html,body{height:100%;}canvas#game{position:fixed;inset:0;width:100%;height:100%;height:100dvh;}#axc-mobile{position:fixed;inset:0;z-index:9999;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;}' +
+    '#axc-fsbtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
+    '#axc-mobile .axc-btn{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;font:700 11px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;}' +
+    '#axc-mobile .axc-btn:active{background:rgba(255,255,255,.4);}' +
+    '#axc-mobile .axc-joy{position:absolute;left:20px;bottom:80px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);pointer-events:auto;touch-action:none;}' +
+    '#axc-mobile .axc-joy-knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none;transform:translate(0,0);}' +
+    '#axc-mobile .axc-look{position:absolute;right:0;top:0;width:58%;height:72%;pointer-events:auto;touch-action:none;}' +
+    '#axc-mobile .b-jump{right:20px;bottom:160px;}#axc-mobile .b-sneak{right:20px;bottom:80px;}' +
+    '#axc-mobile .b-mine{right:96px;bottom:110px;}#axc-mobile .b-place{right:172px;bottom:110px;}' +
+    '#axc-mobile .b-inv{right:20px;bottom:250px;}#axc-mobile .b-chat{right:96px;bottom:250px;}' +
+    '#axc-mobile .b-drop{right:172px;bottom:250px;}#axc-mobile .b-pause{left:20px;top:20px;}#axc-mobile .b-fs{left:96px;top:20px;}';
+  var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+  var vp = document.querySelector('meta[name=viewport]');
+  if (!vp) { vp = document.createElement('meta'); vp.name = 'viewport'; document.head.appendChild(vp); }
+  vp.content = 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
+
+  var root = document.createElement('div'); root.id = 'axc-mobile'; root.style.display = 'none';
+  root.innerHTML =
+    '<div class="axc-joy" id="axc-joy"><div class="axc-joy-knob" id="axc-joy-knob"></div></div>' +
+    '<div class="axc-look" id="axc-look"></div>' +
+    '<div class="axc-btn b-jump" data-key="Space">Jump</div>' +
+    '<div class="axc-btn b-sneak" data-key="ShiftLeft">Sneak</div>' +
+    '<div class="axc-btn b-mine" data-key="Mine">Mine</div>' +
+    '<div class="axc-btn b-place" data-key="Place">Place</div>' +
+    '<div class="axc-btn b-inv" data-key="KeyE">Inv</div>' +
+    '<div class="axc-btn b-chat" data-key="KeyT">Chat</div>' +
+    '<div class="axc-btn b-drop" data-key="KeyQ">Drop</div>' +
+    '<div class="axc-btn b-pause" data-key="Escape">Esc</div>' +
+    '<div class="axc-btn b-fs" data-key="Fullscreen">FS</div>';
+  document.body.appendChild(root);
+
+  // Floating fullscreen button (visible on start screen / menus).
+  var fsBtn = document.createElement('button');
+  fsBtn.id = 'axc-fsbtn'; fsBtn.type = 'button'; fsBtn.textContent = 'Fullscreen';
+  document.body.appendChild(fsBtn);
+  function tryFullscreen(){
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!req){ try { alert('Fullscreen is not supported in this browser.'); } catch (e) {} return; }
+    try { var p = req.call(el); if (p && typeof p.catch === 'function') p.catch(function (e){ try { alert('Fullscreen was refused: ' + (e && e.message ? e.message : e)); } catch (x) {} }); } catch (e){ try { alert('Fullscreen was refused: ' + e); } catch (x) {} }
+  }
+  function onFsTap(e){ if (e) { e.preventDefault(); e.stopPropagation(); } tryFullscreen(); }
+  fsBtn.addEventListener('touchstart', onFsTap, { passive: false });
+  fsBtn.addEventListener('click', onFsTap);
+  window.__axcTryFullscreen = tryFullscreen;
+
+  // Keep canvas sized to the visible viewport (bars / keyboard).
+  var gameCanvas = document.getElementById('game');
+  function syncViewport(){
+    var vv = window.visualViewport;
+    var w = vv ? vv.width : window.innerWidth;
+    var h = vv ? vv.height : window.innerHeight;
+    if (gameCanvas){ gameCanvas.style.width = Math.round(w) + 'px'; gameCanvas.style.height = Math.round(h) + 'px'; }
+  }
+  if (window.visualViewport){ window.visualViewport.addEventListener('resize', syncViewport); window.visualViewport.addEventListener('scroll', syncViewport); }
+  window.addEventListener('resize', syncViewport);
+  syncViewport();
+
+  // Show/hide floating FS button based on pointer lock (start screen vs in-game).
+  function updateFsBtn(){ fsBtn.style.display = document.pointerLockElement ? 'none' : 'block'; }
+  document.addEventListener('pointerlockchange', updateFsBtn); updateFsBtn();
+
+  function whenEP(cb){ if (window.EP) cb(); else setTimeout(function(){ whenEP(cb); }, 100); }
+  whenEP(function () {
+    var EP = window.EP;
+    var KEYMAP = { Space:32, ShiftLeft:340 , KeyE:69, KeyT:84, Escape:256, KeyQ:81, KeyW:87, KeyA:65, KeyS:83, KeyD:68 };
+    function keyDown(code){ var k=KEYMAP[code]; if (k==null) return; EP.q.push([1,k,0,1,0]); EP.keys[k]=true; }
+    function keyUp(code){ var k=KEYMAP[code]; if (k==null) return; EP.q.push([1,k,0,0,0]); EP.keys[k]=false; }
+    var held = {};
+    function setKey(code, on){ if (held[code]===on) return; held[code]=on; if (on) keyDown(code); else keyUp(code); }
+
+    var origGrab = EP.setGrab;
+    EP.setGrab = function (g){ try { origGrab(g); } catch (e) {} root.style.display = g ? 'block' : 'none'; };
+
+    // joystick
+    var joy = document.getElementById('axc-joy');
+    var knob = document.getElementById('axc-joy-knob');
