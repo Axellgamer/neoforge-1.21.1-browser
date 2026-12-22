@@ -59,11 +59,20 @@ mobile-3 typing bridge; asset SHA-256
 `a5af8df44827a653875b58e4f9bf50225bf396f5228b93f6d82ba5703315c2f3`,
 size 146,904,989 bytes.
 
-Mobile-5 (`axolochicraft-mobile-5`) adds an always-visible floating Kb button
-on menus and in game, plus canvas/text-field tap focusing for menu text fields;
-keeps the title rebrand and typing bridge; asset SHA-256
-`ebc15e826da65c10566f01e51f810451bb1ccd6c80daa1bfdf392f889aa5c1df`,
+Mobile-5 (`axolochicraft-mobile-5`) makes a floating Kb button the only way to
+open the soft keyboard on menus and in game; canvas and text-field taps also try
+to focus the hidden textarea; keeps the title rebrand and typing bridge; asset
+SHA-256 `ebc15e826da65c10566f01e51f810451bb1ccd6c80daa1bfdf392f889aa5c1df`,
 size 146,907,061 bytes.
+
+Mobile-6 (`axolochicraft-mobile-6`) opens the soft keyboard only from the Kb
+button: canvas and menu text-field taps no longer auto-focus the hidden textarea,
+so Minecraft can select the tapped field; adds a Next button that sends Tab to
+move between fields; keeps the Kb button, title rebrand, typing bridge (chars
+[2,codepoint], Backspace 259, Enter 257, Tab 258, Escape 256), Fullscreen,
+viewport and safe-area fixes; asset SHA-256
+`3d94057825bb55dfe994f43b593094cecdd97a6227ef096a88fb87bf1afff90f`,
+size 146,906,948 bytes.
 
 Desktop asset (`axolochicraft-1.21.1`) uses the same title patch; SHA-256
 `0b6741b2befd97b1c7dd1b6997dc85c46836905bf0f62c69dbf7b60f78f50a55`,
