@@ -41,7 +41,16 @@ def main():
             return b
         if not p.get('files'):
             return base[p['html_body_start']:p['html_body_end']]
-        return open(os.path.join(a.web, p['files'][0]['file']), 'rb').read()
+        data = open(os.path.join(a.web, p['files'][0]['file']), 'rb').read()
+        # Mobile build: make a missing payload fail with a clear message.
+        if a.mobile and name == 'boot-and-assets':
+            old = b"  async function unpack(id, gz) {\n    const el = document.getElementById(id);\n    const bytes = (() => {"
+            newb = b"  async function unpack(id, gz) {\n    const el = document.getElementById(id);\n    if (!el) throw new Error('Missing game data in this HTML file. The download is incomplete. Download the file again.');\n    const bytes = (() => {"
+            if old in data:
+                data = data.replace(old, newb, 1)
+            elif b"Missing game data in this HTML file" not in data:
+                print('WARNING: unpack() pattern not found in boot-and-assets.js')
+        return data
 
     out = re.sub(rb'__AXC_PART_([A-Za-z0-9_]+)__', lambda m: part_bytes(m.group(1).decode().replace('_', '-')), shell)
     if b'__AXC_PART_' in out:

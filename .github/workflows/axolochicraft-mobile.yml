@@ -55,9 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view axolochicraft-mobile-7 >/dev/null 2>&1; then
-            gh release create axolochicraft-mobile-7 --target "$GITHUB_SHA" \
-              --title "Axolochi's Craft mobile 7 (Esc button)" \
-              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-7: adds a floating Esc button that sends one Escape key press (key 256) to close menus and screens; keeps mobile-6 behavior: soft keyboard opens only from the Kb button; canvas and menu text-field taps no longer auto-focus the hidden textarea, so Minecraft can select the tapped field; Next button sends Tab; Kb button, title rebrand, typing bridge (chars [2,codepoint], Backspace 259, Enter 257, Tab 258, Escape 256), Fullscreen, viewport and safe-area fixes. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
+          if ! gh release view axolochicraft-mobile-8 >/dev/null 2>&1; then
+            gh release create axolochicraft-mobile-8 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft mobile 8 (Esc layout + clear missing-data error)" \
+              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-8: fixes overlap of floating Esc and Fullscreen buttons by re-spacing top-right cluster (Fullscreen, Esc, Next, Kb from left to right); loader unpack() now throws a clear error when a payload element is missing ('Missing game data in this HTML file. The download is incomplete. Download the file again.') shown in status line. Keeps mobile-7 behavior: floating Esc sends one Escape key press (key 256); soft keyboard opens only from Kb; canvas and menu text-field taps no longer auto-focus hidden textarea; Next sends Tab; typing bridge, Fullscreen, viewport and safe-area fixes. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
           fi
-          gh release upload axolochicraft-mobile-7 dist/AxolochiCraft-mobile.html --clobber
+          gh release upload axolochicraft-mobile-8 dist/AxolochiCraft-mobile.html --clobber
