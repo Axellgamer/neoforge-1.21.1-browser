@@ -39,17 +39,12 @@
   const ids = new Set(MODS.map((m) => m[0]));
   saved.off = (saved.off || []).filter((id) => ids.has(id));
   self.__EAGLER_MODS_OFF = saved.off.join(',');
-  // keep flags forced by the build (e.g. Chromebook nomeshworker/singlethread) ahead of the saved user flags
-  const _forced = (typeof self.__EAGLER_FLAGS === 'string' ? self.__EAGLER_FLAGS : '');
-  self.__EAGLER_FLAGS = [_forced, (saved.flags || []).join('&')].filter(Boolean).join('&');
+  self.__EAGLER_FLAGS = (saved.flags || []).join('&');
   if (saved.off.length || (saved.flags || []).length) console.log('[modmenu] mods off: ' + (saved.off.join(',') || '-') + ', flags: ' + ((saved.flags || []).join('&') || '-'));
 
   function save(o, fl) {
     let ok = false;
     try { localStorage.setItem(KEY, JSON.stringify({ off: o, flags: fl })); ok = JSON.parse(localStorage.getItem(KEY)).off.length === o.length; } catch (e) { }
-    let h = (location.hash || '').replace(/[#&]?eaglermods=[^&]*/, '').replace(/^#?&?/, '');
-    if (!ok && (o.length || fl.length)) h = (h ? h + '&' : '') + 'eaglermods=' + encodeURIComponent(o.join(',') + ';' + fl.join('&'));
-    if (saved.off.length || (saved.flags || []).length) console.log('[modmenu] mods off: ' + (saved.off.join(',') || '-') + ', flags: ' + ((saved.flags || []).join('&') || '-'));
     let h = (location.hash || '').replace(/[#&]?eaglermods=[^&]*/, '').replace(/^#?&?/, '');
     if (!ok && (o.length || fl.length)) h = (h ? h + '&' : '') + 'eaglermods=' + encodeURIComponent(o.join(',') + ';' + fl.join('&'));
     try { history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : '')); } catch (e) { location.hash = h; }
@@ -65,7 +60,7 @@
     const wrap = document.createElement('div');
     wrap.style.cssText = 'max-width:560px;margin:24px auto;padding:0 16px;';
     box.appendChild(wrap);
-    const h = (t, tag, css) => { const e = document.createElement(tag || 'div'); e.textContent = t; if (css) e.style.cssText = css; return e; };
+    const h = (t, tag, css) => { const e = document.createElement(tag || 'div'); e.textContent = t; if (css) e.style.cssText = css; wrap.appendChild(e); return e; };
     h('Mods', 'h2', 'margin:0 0 4px;font-size:22px');
     h('Turn mods on or off. Changes apply when the game restarts (the page reloads). Blocks and items of a mod that is off disappear from worlds that used them. All off = vanilla Minecraft.', 'div', 'color:#aaa;margin-bottom:12px');
     const rows = {};
@@ -104,7 +99,6 @@
     const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:10px;margin:18px 0 30px;flex-wrap:wrap';
     const btn = (t, bg) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'flex:1;min-width:110px;padding:12px;font:bold 16px system-ui,sans-serif;border:0;border-radius:6px;cursor:pointer;color:#fff;background:' + bg; bar.appendChild(b); return b; };
     const start = btn(ingame ? 'Apply & restart' : 'Start', '#3a7d3a');
-    const start = btn(ingame ? 'Apply & restart' : 'Start', '#3a7d3a');
     const all = btn('All on', '#444');
     const none = btn('All off (vanilla)', '#444');
     const cancel = ingame ? btn('Cancel', '#5a3030') : null;
@@ -122,8 +116,7 @@
       if (ingame) { location.reload(); return; }
       saved = { off: o, flags: fl };
       self.__EAGLER_MODS_OFF = o.join(',');
-      const _forced2 = _forced;
-      self.__EAGLER_FLAGS = [_forced2, fl.join('&')].filter(Boolean).join('&');
+      self.__EAGLER_FLAGS = fl.join('&');
       go();
     };
     const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); begin(); } else if (e.key === 'Escape' && ingame) { e.preventDefault(); close(); } };
