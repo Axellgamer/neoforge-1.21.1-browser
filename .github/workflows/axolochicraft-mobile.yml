@@ -55,9 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view axolochicraft-mobile-8 >/dev/null 2>&1; then
-            gh release create axolochicraft-mobile-8 --target "$GITHUB_SHA" \
-              --title "Axolochi's Craft mobile 8 (Esc layout + clear missing-data error)" \
-              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-8: fixes overlap of floating Esc and Fullscreen buttons by re-spacing top-right cluster (Fullscreen, Esc, Next, Kb from left to right); loader unpack() now throws a clear error when a payload element is missing ('Missing game data in this HTML file. The download is incomplete. Download the file again.') shown in status line. Keeps mobile-7 behavior: floating Esc sends one Escape key press (key 256); soft keyboard opens only from Kb; canvas and menu text-field taps no longer auto-focus hidden textarea; Next sends Tab; typing bridge, Fullscreen, viewport and safe-area fixes. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
+          if ! gh release view axolochicraft-mobile-9 >/dev/null 2>&1; then
+            gh release create axolochicraft-mobile-9 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft mobile 9 (clean PLACEHOLDER error; inventory diagnostics)" \
+              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-9: removes the leftover PLACEHOLDER4 script that caused a ReferenceError at load. Loader unpack() still reports a clear error for missing game data. Keeps mobile-8 behavior: Esc/Fullscreen/Next/Kb layout, soft keyboard only from Kb, typing bridge, viewport and safe-area fixes. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
           fi
-          gh release upload axolochicraft-mobile-8 dist/AxolochiCraft-mobile.html --clobber
+          gh release upload axolochicraft-mobile-9 dist/AxolochiCraft-mobile.html --clobber

@@ -1,0 +1,63 @@
+name: AxolochiCraft Chromebook build
+
+on:
+  push:
+    branches: [axolochicraft-client]
+    paths:
+      - 'client/axolochicraft/src/mobile/**'
+      - 'client/axolochicraft/src/web/**'
+      - 'client/axolochicraft/tools/repack.py'
+      - 'client/axolochicraft/tools/brand_patch.py'
+      - 'client/axolochicraft/checks/boot_check.mjs'
+      - '.github/workflows/axolochicraft-chromebook.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download base aero HTML
+        run: |
+          mkdir -p work dist
+          curl -fL -o work/aero1.21.1.html https://github.com/Axellgamer/neoforge-1.21.1-browser/releases/download/ideun-aero-1.21.1/ideun-aero-1.21.1.html
+          echo '5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf  work/aero1.21.1.html' | sha256sum -c -
+
+      - name: Extract readable sources
+        run: python3 client/axolochicraft/tools/extract_sources.py work/aero1.21.1.html client/axolochicraft/src/web
+
+      - name: Repack AxolochiCraft Chromebook HTML
+        run: |
+          python3 client/axolochicraft/tools/repack.py --base work/aero1.21.1.html --web client/axolochicraft/src/web --out dist/AxolochiCraft-chromebook.html --brand --chromebook
+          python3 client/axolochicraft/tools/brand_patch.py --base work/aero1.21.1.html --in dist/AxolochiCraft-chromebook.html --out dist/AxolochiCraft-chromebook.html
+
+      - name: Boot check in headless Chromium (mobile)
+        run: |
+          cd client/axolochicraft/checks
+          npm init -y >/dev/null
+          npm i playwright-core --no-audit --no-fund
+          npx playwright-core install --with-deps chromium
+          node boot_check.mjs ../../../dist/AxolochiCraft-chromebook.html --mobile --timeout 200 --shot chromebook-boot.png
+
+      - name: Upload HTML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: axolochicraft-chromebook-html
+          path: dist/AxolochiCraft-chromebook.html
+          compression-level: 0
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view axolochicraft-chromebook-1 >/dev/null 2>&1; then
+            gh release create axolochicraft-chromebook-1 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft Chromebook 1 (lighter defaults)" \
+              --notes "Chromebook-friendly mobile build of AxolochiCraft 1.21.1 with touch overlay and lower memory defaults. Keeps the mobile features: title Axolochi's Craft 1.21.1 NeoForge, Esc, Fullscreen, Kb, Next, typing bridge, joining razorrealms733.mcsh.gg. Base: Ideun Aero HTML. Desktop build unchanged."
+          fi
+          gh release upload axolochicraft-chromebook-1 dist/AxolochiCraft-chromebook.html --clobber
