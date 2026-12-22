@@ -55,9 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view axolochicraft-chromebook-1 >/dev/null 2>&1; then
-            gh release create axolochicraft-chromebook-1 --target "$GITHUB_SHA" \
-              --title "Axolochi's Craft Chromebook 1 (lighter defaults)" \
+          if ! gh release view axolochicraft-chromebook-2 >/dev/null 2>&1; then
+            gh release create axolochicraft-chromebook-2 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft Chromebook 2 (lighter defaults)" \
               --notes "Chromebook-friendly mobile build of AxolochiCraft 1.21.1 with touch overlay and lower memory defaults. Keeps the mobile features: title Axolochi's Craft 1.21.1 NeoForge, Esc, Fullscreen, Kb, Next, typing bridge, joining razorrealms733.mcsh.gg. Base: Ideun Aero HTML. Desktop build unchanged."
           fi
-          gh release upload axolochicraft-chromebook-1 dist/AxolochiCraft-chromebook.html --clobber
+          gh release upload axolochicraft-chromebook-2 dist/AxolochiCraft-chromebook.html --clobber

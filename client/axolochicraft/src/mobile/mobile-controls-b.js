@@ -28,6 +28,7 @@
       var tid = null;
       btn.addEventListener('touchstart', function (e){
         e.preventDefault(); e.stopPropagation();
+        if (tid !== null) return;
         tid = e.changedTouches[0].identifier;
         if (code === 'Mine') { EP.buttons[0]=true; EP.q.push([3,0,1,0,0]); }
         else if (code === 'Place') { EP.q.push([3,1,1,0,0]); setTimeout(function(){ EP.q.push([3,1,0,0,0]); }, 60); }
@@ -38,7 +39,7 @@
       btn.addEventListener('touchend', function (e){
         e.preventDefault();
         if (code === 'Mine') { EP.buttons[0]=false; EP.q.push([3,0,0,0,0]); }
-        else if (code === 'Space' || code === 'ShiftLeft') { keyUp(code); }
+        else if (code === 'Space' || code === 'ShiftLeft' || code === 'KeyE' || code === 'KeyQ') { keyUp(code); }
       }, {passive:false});
     });
 

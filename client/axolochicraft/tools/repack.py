@@ -55,7 +55,7 @@ def main():
     if a.brand:
         out = out.replace(b'<title>Minecraft 1.21.1 (browser)</title>', b"<title>Axolochi's Craft 1.21.1 (browser)</title>")
     if a.chromebook:
-        tag = b'<script>window.__AXC_CHROMEBOOK=1;self.__EAGLER_FLAGS=(self.__EAGLER_FLAGS||"")+"&nomeshworker";</script>\n'
+        tag = b'<script>window.__AXC_CHROMEBOOK=1;self.__EAGLER_FLAGS=(self.__EAGLER_FLAGS||"")+"&nomeshworker&singlethread&meshworkers=0";</script>\n'
         if b'<head>' in out:
             out = out.replace(b'<head>', b'<head>' + tag, 1)
         elif b'</head>' in out:

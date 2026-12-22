@@ -55,9 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view axolochicraft-mobile-9 >/dev/null 2>&1; then
-            gh release create axolochicraft-mobile-9 --target "$GITHUB_SHA" \
-              --title "Axolochi's Craft mobile 9 (clean PLACEHOLDER error; inventory diagnostics)" \
-              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-9: removes the leftover PLACEHOLDER4 script that caused a ReferenceError at load. Loader unpack() still reports a clear error for missing game data. Keeps mobile-8 behavior: Esc/Fullscreen/Next/Kb layout, soft keyboard only from Kb, typing bridge, viewport and safe-area fixes. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
+          if ! gh release view axolochicraft-mobile-10 >/dev/null 2>&1; then
+            gh release create axolochicraft-mobile-10 --target "$GITHUB_SHA" \
+              --title "Axolochi's Craft mobile 10 (Inv key handling fix)" \
+              --notes "Mobile build of AxolochiCraft 1.21.1 with a touch overlay. New in mobile-10: hardens the on-screen Inv button (single clean KeyE press, no held key, no duplicate touch) and keeps mobile-9 fixes. Loader unpack() still reports a clear error for missing game data. Keeps mobile-8 behavior: Esc/Fullscreen/Next/Kb layout, soft keyboard only from Kb, typing bridge, viewport and safe-area fixes. Base: IdeunClient Aero HTML, sha256 5b7ece96ea79809ea7ed889690d77426e6f35c3aac6ba550c212b51e0b84f2bf. Desktop build unchanged."
           fi
-          gh release upload axolochicraft-mobile-9 dist/AxolochiCraft-mobile.html --clobber
+          gh release upload axolochicraft-mobile-10 dist/AxolochiCraft-mobile.html --clobber
