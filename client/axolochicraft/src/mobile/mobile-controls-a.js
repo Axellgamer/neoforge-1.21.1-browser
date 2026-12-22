@@ -5,6 +5,7 @@
     '#axc-fsbtn{position:fixed;right:calc(128px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
     '#axc-nextbtn{position:fixed;right:calc(64px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
     '#axc-kbbtn{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
+    '#axc-escbtn{position:fixed;right:calc(192px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));z-index:10000;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);font:700 12px system-ui,sans-serif;pointer-events:auto;touch-action:none;}' +
     '#axc-mobile .axc-btn{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);color:#fff;font:700 11px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;}' +
     '#axc-mobile .axc-btn:active{background:rgba(255,255,255,.4);}' +
     '#axc-mobile .axc-joy{position:absolute;left:20px;bottom:80px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);pointer-events:auto;touch-action:none;}' +
@@ -57,6 +58,16 @@
   function onNextBtnTap(e){ if(e){ e.preventDefault(); e.stopPropagation(); } sendTab(); }
   nextBtn.addEventListener('touchstart', onNextBtnTap, { passive: false });
   nextBtn.addEventListener('click', onNextBtnTap);
+
+  // Floating Esc button: sends one Escape key press to close menus/screens.
+  var escBtn = document.createElement('button');
+  escBtn.id = 'axc-escbtn'; escBtn.type = 'button'; escBtn.textContent = 'Esc';
+  document.body.appendChild(escBtn);
+  function sendEsc(){ if(!window.EP) return; EP.q.push([1,256,0,1,0]); EP.q.push([1,256,0,0,0]); if(window.__axcBlurKb) window.__axcBlurKb(); }
+  window.__axcSendEsc = sendEsc;
+  function onEscBtnTap(e){ if(e){ e.preventDefault(); e.stopPropagation(); } sendEsc(); }
+  escBtn.addEventListener('touchstart', onEscBtnTap, { passive: false });
+  escBtn.addEventListener('click', onEscBtnTap);
 
   // Hidden typing bridge for the Android soft keyboard.
   var kb = document.createElement('textarea');
