@@ -38,8 +38,11 @@
         else {
           keyDown(code);
           if (code === 'KeyT') { setTimeout(function(){ if (window.__axcFocusKb) window.__axcFocusKb(); }, 120); }
-          // Single clean press for menu/inventory keys: never leave the key held.
-          if (code === 'KeyE' || code === 'KeyQ' || code === 'KeyT' || code === 'Space') {
+          // Safety net: never leave menu keys held even if touchend is missed.
+          if (code === 'KeyE' || code === 'KeyQ' || code === 'KeyT') {
+            setTimeout(function(){ safeKeyUp(code); }, 300);
+          }
+          if (code === 'Space') {
             setTimeout(function(){ safeKeyUp(code); }, 90);
           }
         }
